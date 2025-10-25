@@ -1,3 +1,9 @@
+
+import java.time.LocalDate;
+import java.util.Calendar;
+import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +15,17 @@
  * @author USER
  */
 public class PenghitungHariFrame extends javax.swing.JFrame {
-
+    
+    // Instance dari class logic
+    private final PerhitunganHariLogic logic;
     /**
      * Creates new form PenghitungHariFrame
      */
     public PenghitungHariFrame() {
         initComponents();
+        logic = new PerhitunganHariLogic(); // Inisialisasi logic
+        initCustomComponents();
+        setLocationRelativeTo(null); // Center window
     }
 
     /**
@@ -41,6 +52,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         jPanel3 = new javax.swing.JPanel();
         btnHitung = new javax.swing.JButton();
         btnReset = new javax.swing.JButton();
+        lblKeluar = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         lblSelisihHari = new javax.swing.JLabel();
         lblTanggalAwal = new javax.swing.JLabel();
@@ -69,7 +81,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         jPanel1.add(lblBulanTahun, gridBagConstraints);
 
-        lblBulan.setText("Pilih Bulan");
+        lblBulan.setText("Pilih Bulan :");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -92,22 +104,28 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.gridy = 1;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 361;
+        gridBagConstraints.ipadx = 321;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(9, 31, 0, 6);
+        gridBagConstraints.insets = new java.awt.Insets(9, 31, 0, 46);
         jPanel1.add(cmbBulan, gridBagConstraints);
+
+        spinnerTahun.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                spinnerTahunStateChanged(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.ipadx = 26;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(9, 31, 9, 0);
+        gridBagConstraints.insets = new java.awt.Insets(9, 31, 0, 0);
         jPanel1.add(spinnerTahun, gridBagConstraints);
 
         jPanel2.setLayout(new java.awt.GridBagLayout());
 
-        lblKalender.setText("Atau Pilih dari Kalender");
+        lblKalender.setText("Atau Pilih dari Kalender :");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -124,21 +142,44 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
 
         jPanel3.setLayout(new java.awt.GridBagLayout());
 
-        btnHitung.setText("Hitung");
+        btnHitung.setText("Hitung Hari");
+        btnHitung.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHitungActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 206, 6, 0);
+        gridBagConstraints.insets = new java.awt.Insets(6, 188, 0, 0);
         jPanel3.add(btnHitung, gridBagConstraints);
 
         btnReset.setText("Reset");
+        btnReset.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnResetActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 12, 6, 226);
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         jPanel3.add(btnReset, gridBagConstraints);
+
+        lblKeluar.setText("Keluar");
+        lblKeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                lblKeluarActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 169);
+        jPanel3.add(lblKeluar, gridBagConstraints);
 
         jPanel4.setLayout(new java.awt.GridBagLayout());
 
@@ -172,26 +213,31 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.gridy = 3;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 350;
+        gridBagConstraints.ipadx = 332;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(18, 46, 0, 6);
+        gridBagConstraints.insets = new java.awt.Insets(18, 46, 0, 24);
         jPanel4.add(dateAkhir, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 350;
+        gridBagConstraints.ipadx = 332;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(18, 46, 0, 6);
+        gridBagConstraints.insets = new java.awt.Insets(18, 46, 0, 24);
         jPanel4.add(dateAwal, gridBagConstraints);
 
         btnSelisih.setText("Hitung Selisih");
+        btnSelisih.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSelisihActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 5;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 142, 6, 0);
+        gridBagConstraints.insets = new java.awt.Insets(12, 142, 0, 0);
         jPanel4.add(btnSelisih, gridBagConstraints);
 
         jPanel5.setLayout(new java.awt.GridBagLayout());
@@ -204,10 +250,12 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         jPanel5.add(lblHasil, gridBagConstraints);
 
+        jScrollPane1.setPreferredSize(new java.awt.Dimension(600, 400));
+
         txtHasil.setEditable(false);
         txtHasil.setColumns(20);
         txtHasil.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
-        txtHasil.setRows(15);
+        txtHasil.setRows(25);
         jScrollPane1.setViewportView(txtHasil);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -230,10 +278,6 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(162, 162, 162)
-                        .addComponent(lblJudul)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jSeparator1)
@@ -244,18 +288,22 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
                         .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
                 .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(lblJudul)
+                .addGap(159, 159, 159))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
+                .addGap(28, 28, 28)
                 .addComponent(lblJudul)
-                .addGap(26, 26, 26)
+                .addGap(18, 18, 18)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -266,19 +314,221 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, 277, Short.MAX_VALUE)
+                .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, 298, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void initCustomComponents() {
+        // Set judul window
+        setTitle("Aplikasi Perhitungan Hari - PBO2 Tugas 4");
+        
+        // Isi ComboBox dengan nama bulan dari logic
+        cmbBulan.removeAllItems();
+        String[] namaBulan = logic.getDaftarNamaBulan();
+        for (String bulan : namaBulan) {
+            cmbBulan.addItem(bulan);
+        }
+        
+        // Setup JSpinner
+        spinnerTahun.setModel(new javax.swing.SpinnerNumberModel(2025, 1900, 2100, 1));
+        
+        JSpinner.NumberEditor editor = new JSpinner.NumberEditor(spinnerTahun, "#");
+        spinnerTahun.setEditor(editor);
+        
+        // Tambahkan listener pada ComboBox
+        cmbBulan.addActionListener(evt -> updatePreview());
+        
+        // Sinkronkan JCalendar dengan ComboBox dan Spinner
+        jCalendar1.addPropertyChangeListener("calendar", evt -> {
+            sinkronkanDariCalendar();
+        });
+        
+        // Set tanggal default untuk date chooser
+        dateAwal.setDate(new java.util.Date());
+        dateAkhir.setDate(new java.util.Date());
+        
+        // Setup text area
+        txtHasil.setFont(new java.awt.Font("Monospaced", 0, 12));
+        txtHasil.setText("Pilih bulan dan tahun, lalu klik tombol 'Hitung Hari'");
+        
+        // Tambahkan sinkronisasi dua arah
+        cmbBulan.addActionListener(evt -> sinkronkanKeCalendar());
+        spinnerTahun.addChangeListener(evt -> sinkronkanKeCalendar());
+    }
+    
+    /**
+     * Update preview saat spinner atau combo berubah
+     */
+    private void updatePreview() {
+        int bulan = cmbBulan.getSelectedIndex() + 1;
+        int tahun = (Integer) spinnerTahun.getValue();
+        
+        if (logic.validasiBulan(bulan) && logic.validasiTahun(tahun)) {
+            String preview = String.format(
+                "Preview: %s %d\n(Klik 'Hitung Hari' untuk hasil lengkap)",
+                logic.getNamaBulan(bulan), tahun
+            );
+            lblHasil.setText(preview);
+        }
+    }
+    
+    /**
+     * Sinkronkan input dari JCalendar ke ComboBox dan Spinner
+     */
+    private void sinkronkanDariCalendar() {
+        Calendar cal = jCalendar1.getCalendar();
+        int bulan = cal.get(Calendar.MONTH); // 0-11
+        int tahun = cal.get(Calendar.YEAR);
+        
+        cmbBulan.setSelectedIndex(bulan);
+        spinnerTahun.setValue(tahun);
+    }
+    
+    /**
+    * Sinkronkan dari ComboBox dan Spinner ke JCalendar
+    */
+    private void sinkronkanKeCalendar() {
+       try {
+           int bulan = cmbBulan.getSelectedIndex(); // 0-based
+           int tahun = (Integer) spinnerTahun.getValue();
+
+           Calendar cal = Calendar.getInstance();
+           cal.set(Calendar.MONTH, bulan);
+           cal.set(Calendar.YEAR, tahun);
+           jCalendar1.setCalendar(cal);
+       } catch (Exception e) {
+           System.err.println("Gagal sinkron ke kalender: " + e.getMessage());
+       }
+    }
+    
+    /**
+     * Konversi java.util.Date ke LocalDate
+     */
+    private LocalDate convertToLocalDate(java.util.Date date) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        return LocalDate.of(
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH) + 1,
+            cal.get(Calendar.DAY_OF_MONTH)
+        );
+    }
+    
+    private void btnHitungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHitungActionPerformed
+        try {
+            int bulan = cmbBulan.getSelectedIndex() + 1;
+            int tahun = (Integer) spinnerTahun.getValue();
+            
+            // Validasi input menggunakan logic
+            if (!logic.validasiBulan(bulan)) {
+                JOptionPane.showMessageDialog(this, 
+                    "Bulan tidak valid!", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            if (!logic.validasiTahun(tahun)) {
+                JOptionPane.showMessageDialog(this, 
+                    "Tahun harus antara 1900-2100!", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            // Panggil method dari logic untuk mendapatkan hasil
+            String hasil = logic.getHasilLengkap(bulan, tahun);
+            txtHasil.setText(hasil);
+            
+            // Update label hasil singkat
+            int jumlahHari = logic.hitungJumlahHari(bulan, tahun);
+            lblHasil.setText("Jumlah Hari: " + jumlahHari + " hari");
+            
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, 
+                "Terjadi kesalahan: " + e.getMessage(), 
+                "Error", 
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnHitungActionPerformed
+
+    private void btnSelisihActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSelisihActionPerformed
+        try {
+            // Validasi input
+            if (dateAwal.getDate() == null || dateAkhir.getDate() == null) {
+                JOptionPane.showMessageDialog(this, 
+                    "Mohon pilih kedua tanggal terlebih dahulu!", 
+                    "Peringatan", 
+                    JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            // Konversi ke LocalDate
+            LocalDate tanggalAwal = convertToLocalDate(dateAwal.getDate());
+            LocalDate tanggalAkhir = convertToLocalDate(dateAkhir.getDate());
+            
+            // Panggil method dari logic
+            String hasil = logic.getHasilSelisih(tanggalAwal, tanggalAkhir);
+            txtHasil.setText(hasil);
+            
+            // Update label hasil singkat
+            long selisihHari = logic.hitungSelisihHari(tanggalAwal, tanggalAkhir);
+            lblHasil.setText("Selisih: " + selisihHari + " hari");
+            
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, 
+                "Terjadi kesalahan: " + e.getMessage(), 
+                "Error", 
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnSelisihActionPerformed
+
+    private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
+        // Reset semua input ke default
+        cmbBulan.setSelectedIndex(0);
+        spinnerTahun.setValue(2025);
+        jCalendar1.setCalendar(Calendar.getInstance());
+        dateAwal.setDate(new java.util.Date());
+        dateAkhir.setDate(new java.util.Date());
+        txtHasil.setText("Pilih bulan dan tahun, lalu klik tombol 'Hitung Hari'");
+        lblHasil.setText("Hasil:");
+    }//GEN-LAST:event_btnResetActionPerformed
+
+    private void spinnerTahunStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spinnerTahunStateChanged
+        updatePreview();
+    }//GEN-LAST:event_spinnerTahunStateChanged
+
+    private void lblKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lblKeluarActionPerformed
+        int konfirmasi = JOptionPane.showConfirmDialog(
+            this,
+            "Apakah Anda yakin ingin keluar dari aplikasi?",
+            "Konfirmasi Keluar",
+            JOptionPane.YES_NO_OPTION
+        );
+
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_lblKeluarActionPerformed
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+         try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(PenghitungHariFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }//<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
@@ -328,6 +578,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblHasil;
     private javax.swing.JLabel lblJudul;
     private javax.swing.JLabel lblKalender;
+    private javax.swing.JButton lblKeluar;
     private javax.swing.JLabel lblSelisihHari;
     private javax.swing.JLabel lblTahun;
     private javax.swing.JLabel lblTanggalAkhir;
