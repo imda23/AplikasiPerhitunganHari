@@ -66,12 +66,17 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         txtHasil = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         lblJudul.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        lblJudul.setText("APLIKASI PERHITUNGAN HARI");
+        lblJudul.setIcon(new javax.swing.ImageIcon(getClass().getResource("/calendar.png"))); // NOI18N
+        lblJudul.setText(" APLIKASI PERHITUNGAN HARI");
 
+        jPanel1.setBackground(new java.awt.Color(248, 249, 250));
         jPanel1.setLayout(new java.awt.GridBagLayout());
 
+        lblBulanTahun.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblBulanTahun.setIcon(new javax.swing.ImageIcon(getClass().getResource("/calendar (1).png"))); // NOI18N
         lblBulanTahun.setText("Pilih Bulan dan Tahun");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -81,6 +86,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         jPanel1.add(lblBulanTahun, gridBagConstraints);
 
+        lblBulan.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblBulan.setText("Pilih Bulan :");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -89,6 +95,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(12, 6, 0, 0);
         jPanel1.add(lblBulan, gridBagConstraints);
 
+        lblTahun.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblTahun.setText("Masukkan Tahun :");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -98,6 +105,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(9, 6, 0, 0);
         jPanel1.add(lblTahun, gridBagConstraints);
 
+        cmbBulan.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
@@ -109,6 +117,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(9, 31, 0, 46);
         jPanel1.add(cmbBulan, gridBagConstraints);
 
+        spinnerTahun.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         spinnerTahun.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
                 spinnerTahunStateChanged(evt);
@@ -123,8 +132,11 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(9, 31, 0, 0);
         jPanel1.add(spinnerTahun, gridBagConstraints);
 
+        jPanel2.setBackground(new java.awt.Color(248, 249, 250));
         jPanel2.setLayout(new java.awt.GridBagLayout());
 
+        lblKalender.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblKalender.setIcon(new javax.swing.ImageIcon(getClass().getResource("/calendar (1).png"))); // NOI18N
         lblKalender.setText("Atau Pilih dari Kalender :");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -140,8 +152,12 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 24, 6);
         jPanel2.add(jCalendar1, gridBagConstraints);
 
+        jPanel3.setBackground(new java.awt.Color(248, 249, 250));
         jPanel3.setLayout(new java.awt.GridBagLayout());
 
+        btnHitung.setBackground(new java.awt.Color(0, 102, 204));
+        btnHitung.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnHitung.setIcon(new javax.swing.ImageIcon(getClass().getResource("/calendar (2).png"))); // NOI18N
         btnHitung.setText("Hitung Hari");
         btnHitung.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -155,6 +171,9 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 188, 0, 0);
         jPanel3.add(btnHitung, gridBagConstraints);
 
+        btnReset.setBackground(new java.awt.Color(102, 102, 102));
+        btnReset.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnReset.setIcon(new javax.swing.ImageIcon(getClass().getResource("/reset.png"))); // NOI18N
         btnReset.setText("Reset");
         btnReset.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -168,6 +187,9 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         jPanel3.add(btnReset, gridBagConstraints);
 
+        lblKeluar.setBackground(new java.awt.Color(204, 0, 0));
+        lblKeluar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logout.png"))); // NOI18N
         lblKeluar.setText("Keluar");
         lblKeluar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -181,8 +203,11 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 169);
         jPanel3.add(lblKeluar, gridBagConstraints);
 
+        jPanel4.setBackground(new java.awt.Color(248, 249, 250));
         jPanel4.setLayout(new java.awt.GridBagLayout());
 
+        lblSelisihHari.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblSelisihHari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/clock.png"))); // NOI18N
         lblSelisihHari.setText("Hitung Selisih Hari");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -192,6 +217,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         jPanel4.add(lblSelisihHari, gridBagConstraints);
 
+        lblTanggalAwal.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblTanggalAwal.setText("Tanggal Awal:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -200,6 +226,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(18, 6, 0, 0);
         jPanel4.add(lblTanggalAwal, gridBagConstraints);
 
+        lblTanggalAkhir.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblTanggalAkhir.setText("Tanggal Akhir:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -227,6 +254,9 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(18, 46, 0, 24);
         jPanel4.add(dateAwal, gridBagConstraints);
 
+        btnSelisih.setBackground(new java.awt.Color(0, 153, 0));
+        btnSelisih.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnSelisih.setIcon(new javax.swing.ImageIcon(getClass().getResource("/time.png"))); // NOI18N
         btnSelisih.setText("Hitung Selisih");
         btnSelisih.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -240,8 +270,10 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(12, 142, 0, 0);
         jPanel4.add(btnSelisih, gridBagConstraints);
 
+        jPanel5.setBackground(new java.awt.Color(248, 249, 250));
         jPanel5.setLayout(new java.awt.GridBagLayout());
 
+        lblHasil.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblHasil.setText("Hasil Perhitungan:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -253,8 +285,10 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
         jScrollPane1.setPreferredSize(new java.awt.Dimension(600, 400));
 
         txtHasil.setEditable(false);
+        txtHasil.setBackground(new java.awt.Color(0, 0, 0));
         txtHasil.setColumns(20);
         txtHasil.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        txtHasil.setForeground(new java.awt.Color(0, 153, 0));
         txtHasil.setRows(25);
         jScrollPane1.setViewportView(txtHasil);
 
@@ -296,7 +330,7 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(lblJudul)
-                .addGap(159, 159, 159))
+                .addGap(172, 172, 172))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -306,15 +340,15 @@ public class PenghitungHariFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, 298, Short.MAX_VALUE)
+                .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
